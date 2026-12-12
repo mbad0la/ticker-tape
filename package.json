@@ -1,0 +1,15 @@
+{
+  "name": "ticker-tape",
+  "version": "1.0.0",
+  "description": "A tiny mock stock market app with fictional tickers, a portfolio and a watchlist.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

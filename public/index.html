@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticker Tape</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Ticker Tape</h1>
+    <p class="subtitle">A mock stock market. Fictional companies, made-up prices.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Quotes</h2>
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th>Company</th><th class="num">Price</th><th class="num">Change</th><th class="num">%</th><th></th></tr>
+        </thead>
+        <tbody id="quotes"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Trade</h2>
+      <form id="trade-form">
+        <label>Symbol <select id="trade-symbol" name="symbol"></select></label>
+        <label>Quantity <input id="trade-quantity" name="quantity" type="number" min="1" step="1" value="1"></label>
+        <button type="submit" data-action="buy">Buy</button>
+        <button type="submit" data-action="sell">Sell</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Portfolio</h2>
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th class="num">Qty</th><th class="num">Avg cost</th><th class="num">Price</th><th class="num">Value</th><th class="num">P/L</th></tr>
+        </thead>
+        <tbody id="portfolio"></tbody>
+        <tfoot>
+          <tr><th colspan="4">Total</th><th class="num" id="total-value"></th><th class="num" id="total-pl"></th></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section>
+      <h2>Watchlist</h2>
+      <ul id="watchlist"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
