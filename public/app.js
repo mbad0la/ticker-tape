@@ -137,3 +137,19 @@ $('trade-form').addEventListener('submit', async (event) => {
 
 refresh();
 setInterval(refresh, REFRESH_MS);
+
+// Dark mode toggle. The theme is applied early in index.html; this keeps the button in sync
+// and remembers the choice in localStorage.
+function syncThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('theme-toggle').textContent = dark ? 'Light mode' : 'Dark mode';
+}
+
+$('theme-toggle').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+  syncThemeButton();
+});
+
+syncThemeButton();
